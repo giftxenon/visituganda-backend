@@ -6,6 +6,6 @@ public enum BusinessCategory {
     CAR_RENTAL,
     TOURIST_ATTRACTION,
     AIRPORT,
-    ACCOMODATION,
+    ACCOMMODATION,
     TRAVEL_PARTNER
 }

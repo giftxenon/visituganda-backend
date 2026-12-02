@@ -6,12 +6,12 @@ import org.springframework.web.multipart.MultipartFile;
 import ug.visituganda.visituganda.dto.request.CreateCarRequest;
 import ug.visituganda.visituganda.entity.User;
 import ug.visituganda.visituganda.modal.CarImage;
-import ug.visituganda.visituganda.modal.CreateCar;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 import ug.visituganda.visituganda.entity.company.CompanyRegister;
 import ug.visituganda.visituganda.repository.serviceProvider.CompanyRegisterRepository;
-import ug.visituganda.visituganda.repository.serviceProvider.CreateCarRepository;
+import ug.visituganda.visituganda.repository.serviceProvider.carRental.CreateCarRepository;
 import ug.visituganda.visituganda.repository.UserRepository;
-import ug.visituganda.visituganda.service.serviceProvider.CreateCarService;
+import ug.visituganda.visituganda.service.serviceProvider.carRental.CreateCarService;
 
 import java.io.IOException;
 import java.util.List;

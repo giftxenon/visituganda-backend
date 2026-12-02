@@ -7,7 +7,7 @@ import ug.visituganda.visituganda.modal.enums.BusinessCategory;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import ug.visituganda.visituganda.entity.User;
-import ug.visituganda.visituganda.modal.CreateCar;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

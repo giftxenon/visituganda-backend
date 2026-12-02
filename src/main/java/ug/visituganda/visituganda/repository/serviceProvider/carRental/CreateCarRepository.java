@@ -1,9 +1,9 @@
-package ug.visituganda.visituganda.repository.serviceProvider;
+package ug.visituganda.visituganda.repository.serviceProvider.carRental;
 
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import ug.visituganda.visituganda.modal.CreateCar;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 
 import java.util.List;
 

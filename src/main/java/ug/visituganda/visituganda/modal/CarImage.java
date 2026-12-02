@@ -2,6 +2,7 @@ package ug.visituganda.visituganda.modal;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 
 @Entity
 @Table(name = "car_images")

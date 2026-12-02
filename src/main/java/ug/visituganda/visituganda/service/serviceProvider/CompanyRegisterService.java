@@ -2,7 +2,7 @@ package ug.visituganda.visituganda.service.serviceProvider;
 
 import org.springframework.web.multipart.MultipartFile;
 import ug.visituganda.visituganda.entity.company.CompanyRegister;
-import ug.visituganda.visituganda.modal.CreateCar;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 import ug.visituganda.visituganda.modal.enums.BusinessCategory;
 
 import java.io.IOException;

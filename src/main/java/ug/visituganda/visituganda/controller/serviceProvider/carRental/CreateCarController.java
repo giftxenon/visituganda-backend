@@ -1,4 +1,4 @@
-package ug.visituganda.visituganda.controller.serviceProvider;
+package ug.visituganda.visituganda.controller.serviceProvider.carRental;
 
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -7,12 +7,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import ug.visituganda.visituganda.dto.request.CreateCarRequest;
-import ug.visituganda.visituganda.modal.CreateCar;
-import ug.visituganda.visituganda.service.serviceProvider.CreateCarService;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
+import ug.visituganda.visituganda.service.serviceProvider.carRental.CreateCarService;
 import ug.visituganda.visituganda.entity.User;
 import ug.visituganda.visituganda.repository.serviceProvider.CarImageRepository;
 import ug.visituganda.visituganda.repository.serviceProvider.CompanyRegisterRepository;
-import ug.visituganda.visituganda.repository.serviceProvider.CreateCarRepository;
+import ug.visituganda.visituganda.repository.serviceProvider.carRental.CreateCarRepository;
 import ug.visituganda.visituganda.modal.CarImage;
 
 import java.util.List;

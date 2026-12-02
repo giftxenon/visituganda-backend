@@ -29,6 +29,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    /**
+     * The five item APIs (frontend itemApi values). One list, so adding a use case
+     * means adding one line here. Paths must start with "/" and contain no spaces.
+     */
+    private static final String[] ITEM_API_PATHS = {
+            "/api/v1/cars/**",
+            "/api/v1/rooms/**",
+            "/api/v1/partners/**",
+            "/api/v1/taxis/**",
+            "/api/v1/attractions/**"
+    };
+
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final UserDetailsService userDetailsService;
 
@@ -60,11 +72,17 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
+
+                // Spring uses the FIRST rule that matches, so specific rules go before general ones.
                 .authorizeHttpRequests(auth -> auth
-                        // ✅ Allow preflight requests
+
+                        // Preflight requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                        // ✅ Public endpoints
+                        // Actuator
+                        .requestMatchers("/actuator/**").permitAll()
+
+                        // Public: auth, posts, businesses
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/v1/posts/**").permitAll()
                         .requestMatchers(
@@ -73,14 +91,22 @@ public class SecurityConfig {
                                 "/api/v1/businesses/all"
                         ).permitAll()
 
-                        // ✅ Protected endpoints
+                        // Registering a business needs a BUSINESS login
                         .requestMatchers(HttpMethod.POST, "/api/v1/businesses/register").hasRole("BUSINESS")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/cars/my-cars").hasRole("BUSINESS")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/cars/**").hasRole("BUSINESS")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/cars/**").permitAll()
 
-                        // ✅ Swagger / OpenAPI
+                        // A business's own items: BUSINESS only (must come BEFORE the public GET rule)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/cars/my-cars").hasRole("BUSINESS")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/*/my-items").hasRole("BUSINESS")
+
+                        // Posting an item: BUSINESS only, for all five use cases
+                        .requestMatchers(HttpMethod.POST, ITEM_API_PATHS).hasRole("BUSINESS")
+
+                        // Customers can read items without logging in, for all five use cases
+                        .requestMatchers(HttpMethod.GET, ITEM_API_PATHS).permitAll()
+
+                        // Swagger / OpenAPI
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers("/error").permitAll()
 
                         .anyRequest().authenticated()
                 )
@@ -93,10 +119,14 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("https://visituganda-frontend.vercel.app"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedOrigins(List.of(
+                "https://visituganda-frontend.vercel.app",
+                "http://localhost:5173",
+                "http://77.216.155.150"
+        ));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH","OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
-        config.setAllowCredentials(true); // allows JWT/auth headers
+        config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

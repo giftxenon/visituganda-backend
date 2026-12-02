@@ -1,8 +1,8 @@
-package ug.visituganda.visituganda.service.serviceProvider;
+package ug.visituganda.visituganda.service.serviceProvider.carRental;
 
 import org.springframework.web.multipart.MultipartFile;
 import ug.visituganda.visituganda.dto.request.CreateCarRequest;
-import ug.visituganda.visituganda.modal.CreateCar;
+import ug.visituganda.visituganda.modal.carRental.CreateCar;
 
 import java.io.IOException;
 import java.util.List;

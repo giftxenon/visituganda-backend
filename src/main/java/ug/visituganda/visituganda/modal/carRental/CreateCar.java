@@ -1,8 +1,9 @@
-package ug.visituganda.visituganda.modal;
+package ug.visituganda.visituganda.modal.carRental;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import ug.visituganda.visituganda.entity.company.CompanyRegister;
+import ug.visituganda.visituganda.modal.CarImage;
 
 import java.util.ArrayList;
 import java.util.List;

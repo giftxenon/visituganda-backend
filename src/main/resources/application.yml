@@ -1,25 +1,12 @@
-# ===============================
-# Application
-# ===============================
+server:
+  port: 8080
+
 spring:
-  application:
-    name: visituganda
-
-  # ===============================
-  # Database Configuration
-  # ===============================
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://db.rcnywheoazmghydwatnt.supabase.co:5432/postgres}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bookandtravel}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
-
-    hikari:
-      maximum-pool-size: 5
-      minimum-idle: 1
-      idle-timeout: 30000
-      connection-timeout: 20000
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -27,28 +14,67 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
 
-# ===============================
-# Server Configuration
-# ===============================
-server:
-  port: ${PORT:8080}
-
-# ===============================
-# JWT Configuration
-# ===============================
 app:
   jwt:
-    secret: ${JWT_SECRET:visituganda-secret-jwt-key-2025-production-secure-key}
-    expiration-ms: ${JWT_EXPIRATION:86400000}
+    secret: ${JWT_SECRET:local-dev-only-secret-change-me-local-dev-only-secret-change-me-1234}
+    expiration-ms: 86400000
 
-# ===============================
-# Logging Configuration
-# ===============================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
 logging:
   level:
-    root: INFO
-    org.springframework.web: INFO
     org.springframework.security: INFO
-    ug.visituganda.visituganda.security: DEBUG
+    ug.visituganda.visituganda.security: INFO
+
+#    #server:
+#   #   port: 8080
+#    #spring:
+#      datasource:
+#        url: jdbc:postgresql://localhost:${DB_PORT}/bookandtravel
+#        username: ${DB_USERNAME}
+#        password: ${DB_PASSWORD}
+#        driver-class-name: org.postgresql.Driver
+#      jpa:
+#        hibernate:
+#          ddl-auto: update
+#        show-sql: true
+#        properties:
+#          hibernate:
+#            dialect: org.hibernate.dialect.PostgreSQLDialect
+#
+#      servlet:
+#        multipart:
+#          enabled: true
+#          max-file-size: 10MB
+#          max-request-size: 10MB
+#
+#    app:
+#      jwt:
+#        secret: "visitafrica-super-secret-jwt-key-2025-change-in-production!!-extra-long-to-64-chars!!"
+#        expiration-ms: 86400000
+#    springdoc:
+#      api-docs:
+#        path: /v3/api-docs
+#      swagger-ui:
+#        path: /swagger-ui.html
+#    logging:
+#      level:
+#        org.springframework.security: DEBUG
+#        ug.visituganda.visituganda.security: DEBUG
+##    logging:
+##      level:
+##        org.springframework.web: DEBUG
+##        org.springframework.boot.autoconfigure: ERROR
+##        org.springframework.security: DEBUG
+##        ug.visituganda.visituganda.security: DEBUG
+##
